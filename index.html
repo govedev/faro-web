@@ -209,6 +209,9 @@ h2{font-size:clamp(32px,3.6vw,44px);line-height:1.1;font-weight:500;letter-spaci
 .contact .intro{margin-top:20px}
 .cards{display:grid;gap:12px}
 .cc{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+a.cc{text-decoration:none;color:inherit;transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+a.cc:hover{background:var(--raised);border-color:rgba(245,165,36,.4)}
+a.cc:hover .ic{color:var(--amber)}
 .cc .ic{width:44px;height:44px;border-radius:10px;background:var(--raised);display:grid;place-items:center;color:var(--t2);flex:none}
 .cc small{display:block;font-size:14px;color:var(--t3)}
 .cc b{display:block;font-size:18px;font-weight:500;overflow-wrap:anywhere}
@@ -527,6 +530,14 @@ footer .logo{font-size:16px}
         <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
         <div><small>Dónde estamos</small><b>Sevilla, Andalucía</b></div>
       </div>
+      <a class="cc" href="https://www.instagram.com/faro.enterprise/" target="_blank" rel="noopener">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></div>
+        <div><small>Instagram</small><b>@faro.enterprise</b></div>
+      </a>
+      <a class="cc" href="https://www.facebook.com/people/Faro-Llama-sin-levantar-la-mano/61597407401532/" target="_blank" rel="noopener">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div>
+        <div><small>Facebook</small><b>Faro · Llama sin levantar la mano</b></div>
+      </a>
     </div>
   </div>
 </section>
