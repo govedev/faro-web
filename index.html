@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faro · Botón de luz para terrazas</title>
+<meta name="claude:search" content="Web de Faro, un proyecto de emprendimiento: un disco luminoso con dos botones que se pega a las mesas de terraza para avisar al camarero o pedir la cuenta. Portada nocturna con una demo interactiva de una terraza y un receptor de barra, y apartados de equipo, funcionamiento, ODS y contacto. Landing page en azul noche y luz ámbar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --night:#0f1522;--night2:#0a0f19;--card:#162034;--raised:#1e2a40;--line:rgba(238,240,245,.09);
+  --t1:#eef0f5;--t2:#a9b0bf;--t3:#8a93a6;
+  --amber:#f5a524;--amber-ink:#8a5200;--red:#e5484d;
+  --paper:#f6f4ef;--white:#fff;--ink:#141a26;--ink2:#4b5565;--ink3:#646d80;--lineL:rgba(20,26,38,.1);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--night);border-bottom:1px solid var(--line);color:var(--t1)}
+.nav{display:flex;align-items:center;gap:32px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;text-decoration:none;color:var(--t1)}
+.logo svg{flex:none}
+.links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.links a{position:relative;text-decoration:none;color:var(--t2);font-size:15px;padding:8px 12px;border-radius:8px;transition:color .15s var(--ease),background-color .15s var(--ease)}
+.links a:hover{color:var(--t1);background:var(--card)}
+.links a[aria-current]{color:var(--t1)}
+.links a[aria-current]::after{content:"";position:absolute;left:50%;bottom:0;width:6px;height:6px;margin-left:-3px;border-radius:50%;border:1.5px solid var(--amber)}
+.links .cta{margin-left:12px;background:var(--amber);color:#1a1206;font-weight:500;height:36px;display:flex;align-items:center;padding:0 16px}
+.links .cta:hover{background:#ffb83f;color:#1a1206}
+.links .cta::after{display:none}
+.menu{display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);color:var(--t1);height:40px;padding:0 14px;border-radius:8px}
+
+/* hero */
+.hero{background:var(--night);color:var(--t1)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;min-height:calc(100svh - 64px);padding-top:56px;padding-bottom:72px}
+.kicker{font-size:14px;color:var(--t3);margin-bottom:20px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5.6vw,72px);line-height:1.02;letter-spacing:-.01em;max-width:12ch}
+.lead{margin-top:24px;font-size:19px;line-height:1.55;color:var(--t2);max-width:34rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:10px;font-weight:500;text-decoration:none;transition:background-color .15s var(--ease),transform .12s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--amber);color:#1a1206}
+.btn.primary:hover{background:#ffb83f}
+.btn.ghost{background:var(--card);color:var(--t1);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.btn.ghost:hover{background:var(--raised)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:24px;font-weight:500;line-height:1.2}
+.facts span{display:block;margin-top:4px;font-size:14px;color:var(--t3);line-height:1.4}
+
+/* demo */
+.demo{background:var(--night2);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:16px}
+.demo-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--t3);padding:0 4px}
+.demo-top strong{color:var(--t1);font-weight:500}
+.terrace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tbl{position:relative;aspect-ratio:1/0.92;display:grid;place-items:center;border-radius:12px}
+.chair{position:absolute;background:#1a2336;border:1px solid var(--line);border-radius:6px}
+.chair.n,.chair.s{width:26%;height:10%;left:37%}
+.chair.n{top:6%}.chair.s{bottom:10%}
+.chair.w,.chair.e{width:10%;height:26%;top:32%}
+.chair.w{left:5%}.chair.e{right:5%}
+.top{position:relative;width:60%;aspect-ratio:1;border-radius:50%;background:#1a2438;border:1px solid var(--line);display:grid;place-items:center;transition:background-color .3s var(--ease),box-shadow .3s var(--ease);margin-bottom:6%}
+.disc{width:66%;aspect-ratio:1;border-radius:50%;background:#1b2a41;border:3px solid #2a3852;display:flex;overflow:hidden;transition:border-color .2s var(--ease),box-shadow .3s var(--ease)}
+.disc button{flex:1;border:0;display:grid;place-items:center;padding:0;color:#1a1206;transition:filter .15s var(--ease)}
+.disc .w{background:#d9931d}
+.disc .b{background:#e6e3da;border-left:1px solid #1b2a41}
+.disc button:hover{filter:brightness(1.1)}
+.disc button svg{width:15px;height:15px}
+.tname{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:12px;color:var(--t3)}
+.tbl.on .top{background:radial-gradient(circle,rgba(245,165,36,.42) 0%,rgba(245,165,36,.12) 62%,#1a2438 100%);box-shadow:0 0 0 1px rgba(245,165,36,.35),0 0 32px rgba(245,165,36,.22)}
+.tbl.on .disc{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,165,36,.35)}
+.tbl.on .tname{color:var(--amber)}
+.tbl.cb .top{background:radial-gradient(circle,rgba(77,163,255,.4) 0%,rgba(77,163,255,.12) 62%,#1a2438 100%);box-shadow:0 0 0 1px rgba(77,163,255,.35),0 0 32px rgba(77,163,255,.22)}
+.tbl.cb .disc{border-color:#4da3ff;box-shadow:0 0 0 3px rgba(77,163,255,.35)}
+.tbl.cb .tname{color:#7bbcff}
+.lights i.blue{background:#4da3ff;color:#0a1a2e}
+.calls .cb .dot{background:#4da3ff}
+.rx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.rx-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--t2)}
+.rx-head strong{color:var(--t1);font-weight:500}
+.lights{display:flex;gap:6px;margin:12px 0}
+.lights i{flex:1;height:28px;border-radius:6px;background:var(--raised);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--t3);transition:background-color .2s var(--ease),color .2s var(--ease)}
+.lights i.on{background:var(--amber);color:#1a1206}
+.lights i.late{background:var(--red);color:#fff}
+.calls{list-style:none;margin:0;padding:0;display:grid;gap:6px;height:164px;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding-right:4px;scrollbar-width:thin;scrollbar-color:#2a3852 transparent}
+.calls li{flex:none}
+.calls li{display:flex;align-items:center;gap:12px;height:48px;padding:0 6px 0 12px;background:var(--raised);border-radius:8px;font-size:14px}
+.calls .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
+.calls .late .dot{background:var(--red)}
+.calls .what{color:var(--t2)}
+.calls .time{margin-left:auto;color:var(--t2)}
+.calls .late .time{color:#ff8a8e}
+.calls button{height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--night2);color:var(--t1);font-size:13px;transition:background-color .15s var(--ease)}
+.calls button:hover{background:#0f1726}
+.calls .empty{background:none;color:var(--t3);padding:0}
+
+/* sections */
+section.band{padding:112px 0}
+.label{font-size:15px;font-weight:500;color:var(--amber-ink);margin-bottom:12px}
+h2{font-size:clamp(32px,3.6vw,44px);line-height:1.1;font-weight:500;letter-spacing:-.015em;max-width:22ch}
+.intro{font-size:18px;color:var(--ink2);max-width:36rem;line-height:1.6}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
+.card{background:var(--white);border:1px solid var(--lineL);border-radius:16px;padding:24px}
+.card h3{font-size:19px;font-weight:600;line-height:1.3;margin-bottom:8px}
+.card p{font-size:15px;color:var(--ink2);line-height:1.55}
+
+/* sobre nosotros */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:64px;align-items:center}
+.about p{margin-top:20px;font-size:18px;color:var(--ink2);line-height:1.6;max-width:34rem}
+.about p.strong{color:var(--ink);font-weight:500}
+.team{display:grid;gap:12px}
+.member{display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--lineL);border-radius:16px;padding:16px 20px}
+.av{width:52px;height:52px;border-radius:50%;background:#1b2a41;color:var(--t1);display:grid;place-items:center;font-weight:600;font-size:16px;flex:none;box-shadow:0 0 0 2px var(--white),0 0 0 3.5px var(--amber)}
+.member b{display:block;font-size:17px;font-weight:600}
+.member span{font-size:14px;color:var(--ink3)}
+.sub{margin-top:96px}
+.sub h3.t{font-size:24px;font-weight:500;margin-bottom:24px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--lineL)}
+.who div{padding:24px 24px 0 0}
+.who div+div{padding-left:24px;border-left:1px solid var(--lineL)}
+.who small{display:block;font-size:14px;color:var(--ink3);margin-bottom:6px}
+.who b{display:block;font-size:19px;font-weight:600;margin-bottom:6px}
+.who p{font-size:15px;color:var(--ink2)}
+
+/* que hacemos */
+#que-hacemos{background:var(--white)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps .card{background:var(--paper);border-color:transparent}
+.ring{width:40px;height:40px;border-radius:50%;border:2px solid var(--amber);display:grid;place-items:center;font-weight:600;font-size:16px;margin-bottom:20px;color:var(--ink)}
+.inside{margin-top:16px;background:var(--night);color:var(--t1);border-radius:20px;padding:56px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.inside svg.discart{width:100%;max-width:400px;height:auto;display:block;margin:0 auto}
+.inside h3{font-size:28px;font-weight:500;line-height:1.2;margin-bottom:24px}
+.specs{display:grid;margin:0}
+.specs div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.specs dt{color:var(--t3)}
+.specs dd{margin:0;color:var(--t1)}
+.vs{margin-top:28px;font-size:15px;color:var(--t2);line-height:1.6}
+.vs b{color:var(--t1);font-weight:500}
+
+/* ods */
+.ods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.odc{background:var(--white);border:1px solid var(--lineL);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.odc .tile{padding:24px;min-height:168px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.odc .tile b{font-size:64px;font-weight:600;line-height:.9;font-variant-numeric:tabular-nums}
+.odc .tile span{font-size:16px;font-weight:600;line-height:1.3;max-width:16rem}
+.odc .body{padding:24px}
+.odc .body small{display:block;font-size:14px;font-weight:600;color:var(--ink3);margin-bottom:8px}
+.odc .body p{font-size:15px;color:var(--ink2);line-height:1.6}
+.o8{background:#a21942;color:#fff}.o9{background:#fd6925;color:#1a1206}.o12{background:#bf8b2e;color:#1a1206}
+
+/* entorno */
+#entorno{background:var(--white)}
+#entorno h3.t,#etica h3.t{font-size:24px;font-weight:500;margin-bottom:8px}
+.etica{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card small{display:block;font-size:13px;font-weight:600;color:var(--amber-ink);margin-bottom:6px}
+.bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bal > div{background:var(--white);border:1px solid var(--lineL);border-radius:16px;padding:24px}
+.bal .tag{font-size:15px;margin-bottom:8px}
+.bal ul{list-style:none;margin:0;padding:0}
+.bal li{padding:12px 0;border-top:1px solid var(--lineL);font-size:15px;line-height:1.5;color:var(--ink2)}
+.bal li b{color:var(--ink);font-weight:600}
+.sub-lead{font-size:17px;color:var(--ink2);max-width:46rem;margin:0 0 24px}
+.pestel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pf{background:var(--paper);border-radius:16px;padding:24px}
+.pf h4{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;margin:0 0 8px}
+.pf h4 i{width:32px;height:32px;border-radius:50%;background:#1b2a41;color:var(--t1);display:grid;place-items:center;font-style:normal;font-size:14px;flex:none}
+.pi{padding:14px 0 0;margin-top:14px;border-top:1px solid var(--lineL)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.op{color:#15803d}.tag.am{color:#b91c1c}
+.pi p{font-size:15px;line-height:1.5;margin-top:4px;color:var(--ink)}
+.pi p.ef{font-size:14px;color:var(--ink2)}
+.porter{width:100%;border-collapse:collapse;font-size:15px}
+.porter th{text-align:left;font-size:13px;font-weight:600;color:var(--ink3);padding:0 20px 12px 0;border-bottom:1px solid var(--lineL)}
+.porter td{padding:20px 20px 20px 0;border-bottom:1px solid var(--lineL);vertical-align:top;color:var(--ink2);line-height:1.5}
+.porter td:first-child{color:var(--ink);font-weight:600;width:22%}
+.porter td:nth-child(2){width:14%}
+.porter td:last-child{color:var(--ink)}
+.lvl{display:block;font-weight:600;color:var(--ink);margin-bottom:8px}
+.seg{display:flex;gap:4px}.seg i{width:24px;height:6px;border-radius:3px;background:var(--lineL)}
+.concl{margin-top:96px;background:var(--night);color:var(--t1);border-radius:20px;padding:48px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+.concl h3{font-size:28px;font-weight:500;line-height:1.2;margin-bottom:16px}
+.concl > div > p{color:var(--t2);font-size:17px;line-height:1.6}
+.concl ol{list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.concl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
+.concl .ring{margin:0;color:var(--t1)}
+.concl li b{display:block;font-weight:600;margin-bottom:4px}
+.concl li p{font-size:15px;color:var(--t2);line-height:1.55}
+
+/* contacto */
+#contacto{background:var(--night);color:var(--t1)}
+#contacto .label{color:var(--amber)}
+#contacto .intro{color:var(--t2)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.contact .intro{margin-top:20px}
+.cards{display:grid;gap:12px}
+.cc{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.cc .ic{width:44px;height:44px;border-radius:10px;background:var(--raised);display:grid;place-items:center;color:var(--t2);flex:none}
+.cc small{display:block;font-size:14px;color:var(--t3)}
+.cc b{display:block;font-size:18px;font-weight:500;overflow-wrap:anywhere}
+footer{background:var(--night);color:var(--t3);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:32px;padding-bottom:40px;border-top:1px solid var(--line)}
+footer .logo{font-size:16px}
+
+/* entrance */
+.rise{animation:rise .5s var(--ease) both}
+.rise.d1{animation-delay:.05s}.rise.d2{animation-delay:.1s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:1020px){
+  .hero .wrap,.about,.contact,.inside,.head{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{min-height:0;gap:48px}
+  .head{gap:20px}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inside{padding:40px}
+  .pestel,.etica{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .concl{grid-template-columns:minmax(0,1fr);padding:40px}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .links{display:none}
+  .menu{display:block}
+  header.open .links{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:64px;left:0;right:0;background:var(--night);border-bottom:1px solid var(--line);padding:8px 20px 20px;gap:2px}
+  header.open .links a{padding:12px}
+  header.open .links a[aria-current]::after{left:auto;right:12px;top:50%;bottom:auto;margin:-3px 0 0}
+  header.open .links .cta{margin:8px 0 0;height:44px;justify-content:center}
+  section.band{padding:72px 0}
+  .lead{font-size:17px}
+  .facts{grid-template-columns:minmax(0,1fr);gap:16px}
+  .facts div{display:flex;gap:12px;align-items:baseline}
+  .facts span{margin:0}
+  .terrace{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .demo{padding:12px;border-radius:16px}
+  .grid4,.steps,.ods,.who{grid-template-columns:minmax(0,1fr)}
+  .who div,.who div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--lineL)}
+  .inside{padding:28px 20px;border-radius:16px}
+  .specs div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .sub{margin-top:64px}
+  .pestel,.etica,.bal{grid-template-columns:minmax(0,1fr)}
+  .concl{padding:28px 20px;border-radius:16px;margin-top:64px}
+  .porter thead{display:none}
+  .porter tr{display:grid;padding:16px 0;border-bottom:1px solid var(--lineL)}
+  .porter td,.porter td:first-child,.porter td:nth-child(2){width:auto;border:0;padding:4px 0}
+  .porter td:first-child{font-size:17px;padding-bottom:8px}
+  .porter td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;color:var(--ink3)}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="Faro, inicio">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#f5a524" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="#eef0f5"/></svg>
+      Faro
+    </a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menú</button>
+    <nav class="links" id="links" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#sobre-nosotros">Sobre nosotros</a>
+      <a href="#que-hacemos">Qué hacemos</a>
+      <a href="#ods">ODS</a>
+      <a href="#entorno">Entorno</a>
+      <a href="#etica">Ética</a>
+      <a class="cta" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="rise">
+      <p class="kicker">Proyecto IPE · 2º DAW</p>
+      <h1>Tu mesa se enciende y el camarero la ve desde la barra</h1>
+      <p class="lead">Faro es un disco con imán que se pega a las mesas de terraza. El cliente pulsa Camarero o Cuenta, la mesa se ilumina y el aviso llega a un receptor en la barra. Sin app y sin WiFi.</p>
+      <div class="actions">
+        <a class="btn primary" href="#que-hacemos">Ver cómo funciona</a>
+        <a class="btn ghost" href="#contacto">Escríbenos</a>
+      </div>
+      <div class="facts">
+        <div><b>2 botones</b><span>Camarero y Cuenta</span></div>
+        <div><b>Sin app ni WiFi</b><span>radio directa entre mesa y barra</span></div>
+        <div><b class="num">72 h</b><span>de batería de uso</span></div>
+      </div>
+    </div>
+
+    <div class="demo rise d2" aria-label="Demostración de Faro en una terraza">
+      <div class="demo-top"><span><strong>Terraza de noche</strong> · prueba la demo</span><span>Pulsa un botón de una mesa</span></div>
+      <div class="terrace" id="terrace"></div>
+      <div class="rx">
+        <div class="rx-head"><strong>Receptor de barra</strong><span id="count" class="num"></span></div>
+        <div class="lights" id="lights" aria-hidden="true"></div>
+        <ul class="calls" id="calls" aria-live="polite"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sobre-nosotros">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <p class="label">Sobre nosotros</p>
+        <h2>Tres estudiantes de 2º DAW y un problema de terraza</h2>
+        <p>Somos José María, Mario y Carlos. En las terrazas grandes, con ruido o de noche, el cliente no tiene una forma clara de avisar, y el camarero no sabe qué mesa le necesita en cada momento. De ahí nace Faro.</p>
+        <p class="strong">Antes de diseñar más, queremos comprobar que el problema existe de verdad: entrevistaremos a camareros y encargados, que son quienes lo viven cada día.</p>
+      </div>
+      <div class="team">
+        <div class="member"><div class="av">JM</div><div><b>José María</b><span>Equipo Faro · CEO</span></div></div>
+        <div class="member"><div class="av">M</div><div><b>Mario</b><span>Equipo Faro · Proponedor de ideas</span></div></div>
+        <div class="member"><div class="av">C</div><div><b>Carlos</b><span>Equipo Faro · Coordinador</span></div></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="t">Cuándo aparece el problema</h3>
+      <div class="grid4">
+        <div class="card"><h3>De noche</h3><p>Con poca luz, una mano levantada no se ve desde la barra.</p></div>
+        <div class="card"><h3>Terraza llena</h3><p>Fines de semana, verano y partidos: muchas mesas a la vez.</p></div>
+        <div class="card"><h3>Terrazas grandes</h3><p>Mesas lejos de la barra o al otro lado de la calle.</p></div>
+        <div class="card"><h3>Mucho ruido</h3><p>Música, tráfico o grupos grandes: nadie oye que le llaman.</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3 class="t">Para quién es</h3>
+      <div class="who">
+        <div><small>Quien paga</small><b>Dueños y encargados de bares</b><p>Bares, restaurantes, chiringuitos y terrazas de hotel con 8 a 30 mesas fuera.</p></div>
+        <div><small>Quien recibe el aviso</small><b>Camareros de terraza</b><p>Sobre todo en turno de noche, fines de semana y temporada de verano.</p></div>
+        <div><small>Quien pulsa el botón</small><b>Clientes de terraza</b><p>Grupos de amigos, familias, personas mayores: cualquiera que quiera pedir o pagar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="que-hacemos">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label">Qué hacemos</p>
+        <h2>Un aviso que se ve desde la barra</h2>
+      </div>
+      <p class="intro">Cada mesa lleva un disco con dos botones. En la barra, un receptor muestra qué mesa llama, si quiere al camarero o la cuenta, y cuánto lleva esperando.</p>
+    </div>
+
+    <div class="steps">
+      <div class="card"><div class="ring">1</div><h3>El cliente pulsa</h3><p>Camarero o Cuenta. Si se equivoca, un segundo toque cancela el aviso.</p></div>
+      <div class="card"><div class="ring">2</div><h3>La mesa se enciende</h3><p>El anillo del disco se ilumina y el receptor de la barra pita y muestra el número de mesa.</p></div>
+      <div class="card"><div class="ring">3</div><h3>El camarero atiende</h3><p>Va a esa mesa y pulsa Atendida. Si pasa más de un minuto, el aviso se pone en rojo.</p></div>
+    </div>
+
+    <div class="inside">
+      <svg class="discart" viewBox="0 0 320 340" role="img" aria-label="Vista superior del disco Faro: cuerpo azul marino, anillo de luz ámbar y dos botones, Camarero y Cuenta">
+      <circle cx="160" cy="150" r="146" fill="none" stroke="#f5a524" stroke-opacity=".18" stroke-width="10"/>
+        <circle cx="160" cy="150" r="138" fill="#f5a524"/>
+        <circle cx="160" cy="150" r="126" fill="#1b2a41"/>
+        <circle cx="160" cy="150" r="126" fill="none" stroke="#2a3a58" stroke-width="2"/>
+        <circle cx="112" cy="140" r="42" fill="#0f1a2c"/>
+        <circle cx="112" cy="137" r="38" fill="#e09a22"/>
+        <g transform="translate(96 121) scale(1.35)" fill="none" stroke="#1a1206" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g>
+        <circle cx="208" cy="140" r="42" fill="#0f1a2c"/>
+        <circle cx="208" cy="137" r="38" fill="#ebe7dd"/>
+        <g transform="translate(192 121) scale(1.35)" fill="none" stroke="#1a1206" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></g>
+        <text x="112" y="206" text-anchor="middle" fill="#a9b0bf" font-family="Instrument Sans,sans-serif" font-size="14">Camarero</text>
+        <text x="208" y="206" text-anchor="middle" fill="#a9b0bf" font-family="Instrument Sans,sans-serif" font-size="14">Cuenta</text>
+      </svg>
+      <div>
+        <h3>El disco</h3>
+        <dl class="specs">
+          <div><dt>Base</dt><dd>Antideslizante</dd></div>
+          <div><dt>Batería</dt><dd class="num">Hasta 72 h de uso</dd></div>
+          <div><dt>Botones</dt><dd>Buenos y táctiles</dd></div>
+          <div><dt>Luz</dt><dd>Se ve desde lejos</dd></div>
+          <div><dt>Conexión</dt><dd>Se comunica por radio</dd></div>
+        </dl>
+        <p class="vs"><b>¿Y los timbres inalámbricos?</b> Ya existen y son baratos. Faro no compite en precio: aporta la luz en la propia mesa, un botón aparte para la cuenta y datos de tiempos de espera por mesa y franja horaria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ods">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label">Nuestro compromiso</p>
+        <h2>Los ODS con los que contribuimos</h2>
+      </div>
+      <p class="intro">Los Objetivos de Desarrollo Sostenible son 17 metas de la ONU para mejorar el planeta antes de 2030. Faro ayuda a cumplir estos tres:</p>
+    </div>
+    <div class="ods">
+      <article class="odc">
+        <div class="tile o8"><b>8</b><span>Trabajo decente y crecimiento económico</span></div>
+        <div class="body"><small>ODS 8</small><p>El camarero va directo a la mesa que le necesita: menos vueltas, menos estrés y menos broncas por esperas. Y el bar no pierde las rondas que nadie llegó a pedir.</p></div>
+      </article>
+      <article class="odc">
+        <div class="tile o9"><b>9</b><span>Industria, innovación e infraestructura</span></div>
+        <div class="body"><small>ODS 9</small><p>Tecnología sencilla y barata, al alcance de bares pequeños. Sin app, sin WiFi y sin obras: se pone en la mesa y funciona.</p></div>
+      </article>
+      <article class="odc">
+        <div class="tile o12"><b>12</b><span>Producción y consumo responsables</span></div>
+        <div class="body"><small>ODS 12</small><p>Baterías recargables por USB-C en lugar de pilas, una carcasa que se repara pieza a pieza y recambios incluidos en la suscripción para alargar la vida de cada disco.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="entorno">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label">Nuestro entorno · PESTEL y Porter</p>
+        <h2>El sector es enorme y le falta personal, pero los bares miran cada euro</h2>
+      </div>
+      <p class="intro">Analizamos los bares y restaurantes de España, sobre todo los que tienen mucha clientela y varias zonas o terraza. El entorno favorece a Faro, pero ya hay alternativas baratas: tiene que ser barato y diferenciarse por la luz en la mesa y el orden de los avisos.</p>
+    </div>
+
+    <h3 class="t">Análisis PESTEL</h3>
+    <p class="sub-lead">Lo que más pesa a favor es la falta de personal y lo caro que sale. Lo que más pesa en contra, los márgenes ajustados de los bares y las normas que se exigen a un aparato con radio y batería.</p>
+    <div class="pestel" id="pestel"></div>
+
+    <div class="sub">
+      <h3 class="t">Las 5 fuerzas de Porter</h3>
+      <p class="sub-lead">El sector es poco atractivo para un producto genérico: entrar es fácil, hay sustitutos gratis y los bares miran mucho el precio. Faro solo es viable si se diferencia y cobra poco.</p>
+      <table class="porter">
+        <thead><tr><th>Fuerza</th><th>Intensidad</th><th>Por qué</th><th>Cómo responde Faro</th></tr></thead>
+        <tbody id="porter"></tbody>
+      </table>
+    </div>
+
+    <div class="concl">
+      <div>
+        <h3>Conclusiones</h3>
+        <p>Faro tiene un hueco real, pero estrecho: el problema existe y el entorno empuja a ahorrar personal, aunque el bar paga poco y tiene alternativas gratis.</p>
+      </div>
+      <ol>
+        <li><div class="ring">1</div><div><b>Precio</b><p>Pago mensual bajo con reposición de discos incluida, y una prueba gratis para vencer la duda del bar.</p></div></li>
+        <li><div class="ring">2</div><div><b>Diferencia</b><p>Luz en la mesa, orden por tiempo de espera y diseño plano. Un botón genérico no puede competir con los importados.</p></div></li>
+        <li><div class="ring">3</div><div><b>Normas desde el principio</b><p>Batería que el usuario pueda cambiar y marcado CE previstos en el diseño, no al final.</p></div></li>
+        <li><div class="ring">4</div><div><b>Siguiente paso</b><p>Preguntar a encargados y dueños cuánto pagarían, porque todas las entrevistas hasta ahora son a camareros.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="etica">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label">Ética y balance social</p>
+        <h2>Un negocio que también cuida de la terraza</h2>
+      </div>
+      <p class="intro">Faro está en las mesas de los bares y afecta a camareros, clientes y vecinos, no solo a quien paga. Por eso nos comprometemos con valores que van más allá de lo que exige la ley.</p>
+    </div>
+
+    <div class="etica">
+      <div class="card"><small>Clientes</small><h3>Honestidad y privacidad</h3><p>Precio claro y prueba gratis antes de pagar. Faro no recoge datos personales: solo el número de mesa y el tiempo de espera, y nunca los vendemos.</p></div>
+      <div class="card"><small>Camareros</small><h3>Ayudar, no sustituir</h3><p>Faro no quita puestos de trabajo: ayuda a que el personal que ya hay trabaje con menos vueltas, menos estrés y menos broncas por esperas.</p></div>
+      <div class="card"><small>Igualdad</small><h3>Un servicio para todos</h3><p>Botones grandes y táctiles, con símbolo, que se entienden sin leer. Sirven a personas mayores o que no hablan español, y no hace falta móvil ni app.</p></div>
+      <div class="card"><small>Medio ambiente</small><h3>Reparar antes que tirar</h3><p>Batería recargable que se puede cambiar, disco reparable pieza a pieza y reposición incluida en lugar de usar y tirar.</p></div>
+      <div class="card"><small>Comunidad</small><h3>Terrazas más tranquilas</h3><p>Una luz en la mesa en lugar de gritos y gestos: menos ruido para clientes y vecinos. Empezaremos probando con bares de Sevilla.</p></div>
+      <div class="card"><small>Equipo y proveedores</small><h3>Un trabajo digno</h3><p>Cuando contratemos habrá salarios justos, igualdad y conciliación. Elegimos proveedores que cumplan la ley laboral y ambiental, y les pagamos a tiempo.</p></div>
+    </div>
+
+    <div class="sub">
+      <h3 class="t">Balance social</h3>
+      <p class="sub-lead">Lo que Faro aporta a la terraza y los riesgos que vigilamos para que no haga más daño que bien.</p>
+      <div class="bal">
+        <div>
+          <span class="tag op">Lo que aporta</span>
+          <ul>
+            <li><b>Clientes:</b> esperan menos para pedir otra ronda o pagar.</li>
+            <li><b>Camareros:</b> menos vueltas preguntando mesa por mesa y menos estrés.</li>
+            <li><b>Bares:</b> más rondas pedidas y mejores reseñas por la espera.</li>
+            <li><b>Vecinos:</b> menos voces y gestos para llamar al camarero.</li>
+          </ul>
+        </div>
+        <div>
+          <span class="tag am">Lo que vigilamos</span>
+          <ul>
+            <li><b>Trato humano:</b> el botón no sustituye la conversación, el camarero sigue yendo a la mesa.</li>
+            <li><b>Avisos de broma:</b> un segundo toque cancela el aviso.</li>
+            <li><b>Residuos electrónicos:</b> discos reparables y batería que se puede cambiar.</li>
+            <li><b>La luz por la noche:</b> se enciende solo mientras hay un aviso.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="concl">
+      <div><h3>Nuestro compromiso</h3></div>
+      <div><p style="color:var(--t2);font-size:17px;line-height:1.6">Faro ayuda al personal, no lo sustituye. Y lo diseñamos para cumplir las normas desde el principio: marcado CE, batería que el usuario puede cambiar y ningún dato personal de los clientes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contacto">
+  <div class="wrap contact">
+    <div>
+      <p class="label">Contacto</p>
+      <h2>¿Tienes un bar con terraza?</h2>
+      <p class="intro">Buscamos bares que quieran probar Faro una noche con tres discos, para medir la espera media con y sin él. Si tienes dudas sobre el proyecto, escríbenos también.</p>
+    </div>
+    <div class="cards">
+      <div class="cc">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+        <div><small>Email</small><b>ayuda.faroenterprise@gmail.com</b></div>
+      </div>
+      <div class="cc">
+        <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><small>Dónde estamos</small><b>Sevilla, Andalucía</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#f5a524" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="#eef0f5"/></svg>Faro</a>
+    <span>© 2026 Faro · Proyecto IPE de José María, Mario y Carlos</span>
+  </div>
+</footer>
+
+<script>
+{
+  const bell='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+  const euro='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg>';
+  const now=Date.now();
+  let calls=[{n:4,kind:'Cuenta',at:now-24000},{n:2,kind:'Camarero',at:now-8000}];
+  const terrace=document.getElementById('terrace'),lights=document.getElementById('lights'),list=document.getElementById('calls'),count=document.getElementById('count');
+  const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const mesas=[1,2,3,4,5,6];
+
+  terrace.innerHTML=mesas.map(n=>`<div class="tbl" data-n="${n}">
+      <span class="chair n"></span><span class="chair s"></span><span class="chair w"></span><span class="chair e"></span>
+      <div class="top"><div class="disc">
+        <button class="w" data-n="${n}" data-k="Camarero" aria-label="Mesa ${n}: llamar al camarero">${bell}</button>
+        <button class="b" data-n="${n}" data-k="Cuenta" aria-label="Mesa ${n}: pedir la cuenta">${euro}</button>
+      </div></div>
+      <span class="tname">Mesa ${n}</span></div>`).join('');
+  lights.innerHTML=mesas.map(n=>`<i data-n="${n}">${n}</i>`).join('');
+
+  function draw(){
+    const t=Date.now();
+    terrace.querySelectorAll('.tbl').forEach(el=>{
+      const c=calls.find(c=>c.n==el.dataset.n);
+      el.classList.toggle('on',!!c&&c.kind==='Camarero');
+      el.classList.toggle('cb',!!c&&c.kind==='Cuenta');
+    });
+    lights.querySelectorAll('i').forEach(el=>{
+      const c=calls.find(c=>c.n==el.dataset.n);
+      el.className=c?(t-c.at>60000?'late':(c.kind==='Cuenta'?'blue':'on')):'';
+    });
+    count.textContent=calls.length===1?'1 aviso':calls.length+' avisos';
+    const st=list.scrollTop;
+    list.innerHTML=calls.length?calls.map(c=>{
+      const late=t-c.at>60000;
+      return `<li class="${late?'late':c.kind==='Cuenta'?'cb':''}"><span class="dot"></span><span>Mesa ${c.n} <span class="what">· ${c.kind}</span></span><span class="time num">${fmt(t-c.at)}</span><button data-done="${c.n}">Atendida</button></li>`;
+    }).join(''):'<li class="empty">Sin avisos. Pulsa un botón en una mesa.</li>';
+    list.scrollTop=st;
+  }
+
+  terrace.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const n=+b.dataset.n,k=b.dataset.k,i=calls.findIndex(c=>c.n===n);
+    if(i>-1&&calls[i].kind===k)calls.splice(i,1);
+    else if(i>-1)calls[i]={n,kind:k,at:Date.now()};
+    else calls.push({n,kind:k,at:Date.now()});
+    draw();
+  });
+  list.addEventListener('click',e=>{
+    const b=e.target.closest('[data-done]');if(!b)return;
+    calls=calls.filter(c=>c.n!==+b.dataset.done);draw();
+  });
+  draw();
+  const tick=setInterval(()=>{if(calls.length)draw()},1000);
+
+  const OP='op',AM='am';
+  const pestel=[
+    ['P','Político',[
+      [OP,'Oportunidad','Cada ayuntamiento regula las terrazas con sus ordenanzas: horarios, ruido y espacio.','Las terrazas siguen siendo clave para los bares, y Faro no hace ruido ni ocupa sitio.'],
+      [OP,'Oportunidad','Programas públicos de digitalización de pymes.','Podrían abaratar la compra al bar. Hay que comprobar qué convocatorias están abiertas.']]],
+    ['E','Económico',[
+      [OP,'Oportunidad','Sector muy grande: 313.827 locales en 2025, de ellos 163.459 bares, y 177.608 millones de euros de facturación.','Mercado potencial amplio, sin necesidad de salir de España.'],
+      [AM,'Amenaza','En 2026 la facturación crece entre un 2 % y un 3 %, pero la actividad real cae un 2,6 % (enero–septiembre).','Los bares gastan con cuidado: Faro debe ser barato o de pago mensual.'],
+      [OP,'Oportunidad','Salario mínimo de 1.221 euros en 14 pagas en 2026, un 3,1 % más.','El personal sale más caro, y Faro ayuda a que rinda el que ya hay.']]],
+    ['S','Social',[
+      [OP,'Oportunidad','Faltan camareros: unos 3 de cada 4 negocios tienen problemas para contratar.','Un problema real y reconocido, que confirman nuestras entrevistas.'],
+      [AM,'Amenaza','En España se llama al camarero levantando la mano o con la mirada.','Hay que vencer la costumbre: el botón puede parecer frío o raro.']]],
+    ['T','Tecnológico',[
+      [OP,'Oportunidad','Placas con radio (ESP32), luces LED y baterías son baratas y fáciles de conseguir.','Prototipo y producto baratos de fabricar.'],
+      [AM,'Amenaza','Cartas con código QR y pedidos desde el móvil cada vez más comunes.','Compiten por el mismo hueco, pero Faro no exige móvil al cliente.']]],
+    ['E','Ecológico',[
+      [AM,'Amenaza · coste de diseño','Desde el 18 de febrero de 2027 la UE exige que las baterías portátiles de los aparatos las pueda cambiar el usuario.','Diseñar la tapa del disco para cambiar la batería sin herramientas especiales.'],
+      [OP,'Oportunidad','Presión por reducir residuos electrónicos.','Disco duradero y reparable, con reposición incluida, en lugar de usar y tirar.']]],
+    ['L','Legal',[
+      [AM,'Amenaza','Un aparato con radio necesita marcado CE y cumplir la normativa de equipos radioeléctricos y de residuos electrónicos.','Coste y tiempo de certificación antes de vender.'],
+      [OP,'Oportunidad','Faro no recoge datos personales: solo número de mesa y tiempo de espera.','Protección de datos sencilla.']]]
+  ];
+  document.getElementById('pestel').innerHTML=pestel.map(([k,n,items])=>`<div class="pf"><h4><i>${k}</i>${n}</h4>${items.map(([c,l,f,e])=>`<div class="pi"><span class="tag ${c}">${l}</span><p class="num">${f}</p><p class="ef">${e}</p></div>`).join('')}</div>`).join('');
+
+  const lvColor={1:'#15803d',2:'#d9931d',4:'#b91c1c'};
+  const porter=[
+    ['Rivalidad entre competidores','Media',2,'Ya se venden sistemas de llamada inalámbricos baratos (botón y receptor) y sistemas de cobro con app. Pocos están pensados para terraza y con luz en la propia mesa.','Diferenciarse por la luz en el canto, el orden por tiempo de espera y el diseño plano.'],
+    ['Amenaza de nuevos competidores','Alta',4,'Fabricar un botón con radio es barato y cualquiera puede importarlo.','Marca, servicio con reposición y datos de espera, más difíciles de copiar que el aparato.'],
+    ['Amenaza de productos sustitutos','Alta',4,'Levantar la mano es gratis. También contratar más gente, la carta con QR o pedir por el móvil.','Mostrar que más personal no lo arregla, como dijeron los camareros entrevistados.'],
+    ['Poder de negociación de los clientes (bares)','Alto',4,'Hay muchos bares, pero miran cada euro y pueden no comprar nada.','Precio bajo, pago mensual y prueba gratis unas semanas.'],
+    ['Poder de negociación de los proveedores','Bajo',1,'Placas, LED y baterías son piezas genéricas con muchos fabricantes.','Comprar a varios proveedores y vigilar el coste de las carcasas y de la certificación.']
+  ];
+  document.getElementById('porter').innerHTML=porter.map(([f,l,v,why,ans])=>`<tr><td data-l="Fuerza">${f}</td><td data-l="Intensidad"><span class="lvl">${l}</span><span class="seg" aria-hidden="true">${[1,2,3,4].map(i=>`<i${i<=v?` style="background:${lvColor[v]}"`:''}></i>`).join('')}</span></td><td data-l="Por qué">${why}</td><td data-l="Cómo responde Faro">${ans}</td></tr>`).join('');
+
+  const header=document.getElementById('top'),menu=document.getElementById('menu'),navLinks=[...document.querySelectorAll('#links a')];
+  menu.addEventListener('click',()=>{const o=header.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+  navLinks.forEach(a=>a.addEventListener('click',()=>{header.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+
+  const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){navLinks.forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+en.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
